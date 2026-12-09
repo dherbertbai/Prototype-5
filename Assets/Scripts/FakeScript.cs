@@ -6,6 +6,7 @@ public class FakeScript : MonoBehaviour
     public GameScript game;
     public GameObject player;
     public InputActionReference action;
+    
 
     public Rigidbody2D rb;
 
@@ -21,13 +22,32 @@ public class FakeScript : MonoBehaviour
 
     public float time;
     public float count;
+
+    public int type;
+    public int ver;
+
+    public SpriteScript sprite;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        game = GameObject.Find("Game Manager").GetComponent<GameScript>();
+        sprite = GetComponent<SpriteScript>();
+        sprite.type = type;
+        
         time = 0;
         randX = Random.Range(0,6);
         randY = Random.Range(0,6);
         count = Random.Range(1,3);
+
+        if (game.level == 1)
+        {
+            type = Random.Range(1,4);
+        }
+        else if (game.level >= 2)
+        {
+            type = Random.Range(1,5);
+        }
+        
         canUp = true;
         canDown = true;
         canLeft = true;
@@ -42,14 +62,55 @@ public class FakeScript : MonoBehaviour
         
         time += Time.deltaTime;
 
+        if (game.level <= 0)
+        {
+            ver = 1;
+        }
+        else if (type == 1)
+        {
+            ver = 1;
+                
+        }
+        else if (type == 2)
+        {
+            ver = 2;
+                
+        }
+        else if (type == 3)
+        {
+            ver = 3;
+                
+        }
+        else if (type == 4)
+        {
+            ver = Random.Range(1,4);
+        }
+
         if (time > count)
         {
-            randX = Random.Range(0,6);
-            randY = Random.Range(0,6);
-            count = Random.Range(0.5f,3);
+            if (ver == 1)
+            {
+                randX = Random.Range(0,6);
+                randY = Random.Range(0,6);
+                count = Random.Range(1.5f,3);
+            }
+            else if (ver == 2)
+            {
+                randX = Random.Range(0,5);
+                randY = Random.Range(0,5);
+                count = Random.Range(0.2f,1);
+            }
+            else if (ver == 3)
+            {
+                randX = Random.Range(0,6);
+                randY = Random.Range(0,6);
+                count = Random.Range(3,4);
+            }
+            
             time = 0;
         }
         Vector2 vel = Vector2.zero;
+        
         if (randX == 0)
         {
             if (canRight)
@@ -95,7 +156,7 @@ public class FakeScript : MonoBehaviour
                 randY = Random.Range(0,6);
             }
         }
-        rb.linearVelocity = vel;
+        rb.linearVelocity = vel.normalized*Speed;
 
         if (transform.position.x >= 7.5f)
         {

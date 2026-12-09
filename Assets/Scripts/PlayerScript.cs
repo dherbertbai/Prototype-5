@@ -7,6 +7,7 @@ public class PlayerScript : MonoBehaviour
     public GameScript game;
     public new Rigidbody2D rigidbody;
     
+    
     public float timer;
     public bool countDown;
     
@@ -19,6 +20,11 @@ public class PlayerScript : MonoBehaviour
     public float death;
 
     public bool dying;
+
+    public float canUp;
+    public float canDown;
+    public float canLeft;
+    public float canRight;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -59,7 +65,7 @@ public class PlayerScript : MonoBehaviour
         
         if (timer <= 0)
         {
-            GameScript.instance.OnPlayerLeft(this);
+            //GameScript.instance.OnPlayerLeft(this);
             End();
         }
 

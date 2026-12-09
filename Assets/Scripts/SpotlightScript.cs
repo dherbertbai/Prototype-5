@@ -7,7 +7,8 @@ public class SpotlightScript : MonoBehaviour
     public bool correct;
     //public GameScript game;
     public SpriteRenderer sprite;
-    
+    public bool win;
+    public GameScript game;
 
     private void OnEnable()
     {
@@ -21,17 +22,23 @@ public class SpotlightScript : MonoBehaviour
 
     private void Guess(InputAction.CallbackContext obj)
     {
-        if (correct)
+        game = GameObject.Find("Game Manager").GetComponent<GameScript>();
+        if (game.phase == GamePhase.started)
         {
-            Debug.Log("Win!");
-            sprite.color = Color.green;
+            if (correct)
+            {
+                Debug.Log("Win!");
+                sprite.color = Color.green;
+                win = true;
+            }
+            else
+            {
+                Debug.Log("Lose!");
+                sprite.color = Color.red;
+                win = false;
+            }
+            GameScript.instance.OnPlayerGuessed(this, win);
         }
-        else
-        {
-            Debug.Log("Lose!");
-            sprite.color = Color.red;
-        }
-        GameScript.instance.OnPlayerGuessed(this);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

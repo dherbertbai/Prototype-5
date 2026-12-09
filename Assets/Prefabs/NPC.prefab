@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: -7966911108125652847}
   - component: {fileID: 2003720426654522267}
   - component: {fileID: -2739154421707281867}
+  - component: {fileID: -4048972248513269359}
   m_Layer: 0
   m_Name: NPC
   m_TagString: Untagged
@@ -143,6 +144,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   game: {fileID: 0}
+  player: {fileID: 0}
   action: {fileID: -2944463869781193945, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   rb: {fileID: -2739154421707281867}
   randX: 0
@@ -180,4 +182,19 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
+--- !u!114 &-4048972248513269359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5701337900807994042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4253479ad8c7d44cbb2d2a49042ab40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  sprite: {fileID: 2332898393602102374}
+  spriteColor: 0
+  game: {fileID: 0}

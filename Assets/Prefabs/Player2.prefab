@@ -130,7 +130,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.5
+  m_Radius: 0.3
 --- !u!50 &8352185368822572850
 Rigidbody2D:
   serializedVersion: 5
@@ -157,7 +157,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!114 &7660625527376914572
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -181,6 +181,10 @@ MonoBehaviour:
   guess: {fileID: -2944463869781193945, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   death: 0
   dying: 0
+  canUp: 0
+  canDown: 0
+  canLeft: 0
+  canRight: 0
 --- !u!114 &3635529791264423863
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -196,3 +200,4 @@ MonoBehaviour:
   action: {fileID: -2944463869781193945, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   correct: 0
   sprite: {fileID: 6159997845748197922}
+  win: 0
